@@ -4,17 +4,27 @@ La página Nexusstore es un proyecto práctico de desarrollo web que simula una 
 
 El proyecto está desarrollado con HTML, CSS y JavaScript, se comparte la hoja de estilos css/main.css y el archivo javascript js/main.js para todas las páginas.
 
+### Tecnologías utilizadas
+
+-Html para las estructura.
+-CSS para el diseño el responsive y animaciones.
+-JavaScript funcionalidades e interacciones.
+-BEM como metodología.
+-LocalStorage para demostración en el almacenamiento de los productos.
+-GitHub para llevar el desarrollo del proyecto.
+-Github pages para la publicación de la web.
+
 ### Interacciones
 
 ## Todas las páginas 
 
--Menú desplegable de usuario, el botón de perfil alterna la clase activo, al hacer clic a fuera del menú este se cierra
+-Menú desplegable de usuario, el botón de perfil alterna la clase activo, al hacer clic a fuera del menú este se cierra.
 
 -Contador del carrito, lee el número de videojuegos añadidos desde el carrusel.
 
 ## Página de inicio - index.html
 
--El carrusel cambia de videojuego cada 4 segundos con la información de cada juego. Las flechas permiten seleccionar manualmente de un juego a otro.
+-El carrusel cambia de videojuego cada 6 segundos con la información de cada juego. Las flechas permiten seleccionar manualmente de un juego a otro.
 
 -El carrito obtiene los juegos mediante el array que compone al carrusel.
 
@@ -74,5 +84,17 @@ web2/
 -Movimiento del carrucel
 -Se agregó menú hamburguesa 
 -Mejora en el ligthbox
+-Mejoras en el lightbox
+
+### Publicacion
+
+-GitHub 
+
+https://github.com/fredyss22/Proyecto_Nexusstore.git
+
+-GitHub Pages
+
+https://fredyss22.github.io/Proyecto_Nexusstore/index.html
+
 
 
