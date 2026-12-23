@@ -1056,6 +1056,24 @@ main {
     border-radius: 2px;
 }
 
+.detalle-juego__video-boton {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--color-boton);
+    color: var(--color-verderesalto);
+    border: none;
+    cursor: pointer;
+}
+
+.detalle-juego__video-boton:hover {
+    background-color: var(--color-verderesalto);
+    color: var(--color-fondotexto);
+}
+
+.detalle-juego__video-mini [hidden] {
+    display: none;
+}
+
 .detalle-juego__video-enlace {
     display: block;
     text-align: center;

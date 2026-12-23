@@ -591,3 +591,17 @@ function moverParallax(evento) {
 if (fondo && frente) {
     document.addEventListener("mousemove", moverParallax);
 }
+
+//Reseña carga de video
+const botonVideo = document.querySelector(".detalle-juego__video-boton");
+const videoYoutube = document.querySelector(".detalle-juego__video-mini iframe");
+
+function cargaVideo(){
+    videoYoutube.src = videoYoutube.dataset.src;
+    videoYoutube.hidden = false;
+    botonVideo.hidden = true;
+}
+
+if(botonVideo && videoYoutube){
+    botonVideo.addEventListener("click", cargaVideo);
+}
