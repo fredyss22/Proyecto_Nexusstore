@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página inicial de Nexusstore">
+    <meta property="og:title" content="Nexusstore - Tienda de juegos">
+    <meta property="og:description" content="Encuentra tus juegos novedades y ofertas">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Nexusstore">
+    <link rel="icon" type="image/svg+xml" href="images/gamepad.svg">
+    <meta property="og:image" content="images/logo.png">
+    <link rel="stylesheet" href="css/main.css">
+    <script src='js/main.js' defer></script>
+    <title>Nexusstore | Tienda de juegos</title>
+</head>
+
+<body>
+    <header class="header-inicio">
+        <div class="contenedor-principal">
+            <!-- menú superior izquierda -->
+            <div class="header-inicio__superior">
+                <div class="header-inicio__izquierda">
+                    <input id="menu-toggle" type="checkbox" aria-label="Mostrar u ocultar el menú principal">
+                    <label class="header-inicio__menu-boton" for="menu-toggle">
+                        <span></span>
+                    </label>
+                    <a href="index.html" class="header-inicio__logo" title="Ir al inicio">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset="images/logo-optimizado-movil.webp"
+                                type="image/webp">
+                            <img src="images/logo-optimizado.webp" width="480" height="85" alt="Logo de la página">
+                        </picture>
+                    </a>
+                    <nav class="navegacion--desplegable navegacion">
+                        <ul class="navegacion__lista">
+                            <li><a href="index.html" class="navegacion__enlace navegacion__enlace--activo"
+                                    title="Página inicio">TIENDA</a>
+                            </li>
+                            <li><a href="categorias.html" class="navegacion__enlace"
+                                    title="Página categorías">CATÁLOGO</a></li>
+                            <li><a href="detalle.html" class="navegacion__enlace"
+                                    title="Página recomendaciones">RESEÑA</a></li>
+                            <li><a href="ofertas.html" class="navegacion__enlace" title="Página ofertas">OFERTAS</a>
+                            </li>
+                            <li><a href="registro.html" class="navegacion__enlace" title="Registro">REGISTRO</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="usuario">
+                    <button class="usuario__boton" title="Menú de usuario" type="button" aria-expanded="false">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset="images/user-optimizado-movil.webp"
+                                type="image/webp">
+                            <img src="images/user-optimizado.webp" width="128" height="127" alt="foto de perfil">
+                        </picture>
+                    </button>
+                    <div class="usuario__menu">
+                        <p class="usuario__nombre">Usuario123</p>
+                        <a href="registro.html" title="Ir al registro">Registro</a>
+                    </div>
+                </div>
+            </div>
+            <!-- buscador -->
+            <div class="header-inicio__inferior">
+                <form class="buscador" action="categorias.html" method="get">
+                    <label for="busqueda" class="solo-lectores">Buscar juegos</label>
+                    <input type="search" id="busqueda" class="buscador__campo" name="busqueda"
+                        aria-label="Buscar juegos" placeholder="Buscar un juego"> <button type="submit"
+                        aria-label="Buscar" title="Buscar juegos">⌕</button>
+                </form>
+                <!-- carrito -->
+                <div class="carrito-pago">
+
+                    <a href="carrito.html" class="carrito-pago__boton" title="Ir al carrito">Ir al carrito</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- inicio main -->
+    <main class="contenedor-principal">
+        <div class="exhibicion-juego">
+            <h1 class="titulo-inicio">JUEGOS RECOMENDADOS</h1>
+            <div class="exhibicion-juego__contenido">
+                <button class="exhibicion-juego__principal" title="Ver siguiente imagen" type="button"
+                    aria-label="Ver siguiente imagen">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="images/juegos/fallout1-movil.webp" type="image/webp">
+                        <img src="images/juegos/fallout1.webp" alt="Imagen juego principal" fetchpriority="high">
+                    </picture>
+                </button>
+                <!-- imagen grande -->
+                <div class="exhibicion-juego__galeria">
+                    <h2 class="exhibicion-juego__titulo">Fallout 76</h2>
+                    <div class="exhibicion-juego__miniaturas"></div>
+                    <template class="exhibicion-juego__plantilla">
+                        <button type="button" title="Ver imagen" aria-label="Ver imagen">
+                            <picture>
+                                <source media="(max-width: 600px)" srcset="images/juegos/fallout2-mini-movil.webp"
+                                    type="image/webp">
+                                <img src="images/juegos/fallout2-mini.webp" alt="">
+                            </picture>
+                        </button>
+                    </template>
+                    <div class="exhibicion-juego__compra">
+                        <div class="exhibicion-juego__descuento"></div>
+                        <div class="exhibicion-juego__precio">
+                            <del class="exhibicion-juego__precio-original"></del>
+                            <span class="exhibicion-juego__precio-final"></span>
+                        </div>
+                        <button class="exhibicion-juego__boton" title="Añadir al carrito" type="button">AÑADIR AL
+                            CARRITO</button>
+                    </div>
+                </div>
+            </div>
+            <!-- opciones de juegos -->
+            <div class="exhibicion-juego__controles">
+                <button class="control-juego control-juego--anterior" type="button" aria-label="juego anterior"
+                    title="Juego anterior">
+                    &#10094;
+                </button>
+                <div class="exhibicion-juego__indicadores"></div>
+                <button class="control-juego control-juego--siguiente" type="button" aria-label="juego siguiente"
+                    title="Juego siguiente">
+                    &#10095;
+                </button>
+            </div>
+            <!-- fila de juegos -->
+            <div class="juegos-destacados">
+                <div class="tarjeta-juego">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="images/juegos/warframe-tarjeta-movil.webp"
+                            type="image/webp">
+                        <source srcset="images/juegos/warframe-tarjeta.webp" type="image/webp">
+                        <img src="images/juegos/warframe.jfif" loading="lazy" alt="Warframe">
+                    </picture>
+                    <div class="tarjeta-juego__informacion">
+                        <span class="etiqueta-categoria etiqueta-categoria--accion">ACCIÓN</span>
+                        <h2 class="tarjeta-juego__titulo">Warframe</h2>
+                        <p class="tarjeta-juego__descripcion">
+                            En Warframe, el jugador controla a un miembro de los Tenno, una casta de guerreros
+                            ancestrales que han despertado de siglos de animación suspendida en un futuro lejano de la
+                            Tierra para encontrarse en guerra
+                        </p>
+                        <div class="tarjeta-juego__precio">
+                            <span class="tarjeta-juego__valor">39.99 €</span>
+                        </div>
+                        <button class="tarjeta-juego__boton" title="Añadir al carrito">AÑADIR AL CARRITO</button>
+                    </div>
+                </div>
+                <div class="tarjeta-juego">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="images/juegos/rayman-tarjeta-movil.webp"
+                            type="image/webp">
+                        <source srcset="images/juegos/rayman-tarjeta.webp" type="image/webp">
+                        <img src="images/juegos/rayman.jpg" loading="lazy" alt="Rayman Legends Retold">
+                    </picture>
+                    <div class="tarjeta-juego__informacion">
+                        <span class="etiqueta-categoria etiqueta-categoria--aventura">AVENTURA</span>
+                        <h2 class="tarjeta-juego__titulo">Rayman Legends Retold</h2>
+                        <p class="tarjeta-juego__descripcion">
+                            Sumérgete en la audaz versión renovada del aclamado juego de plataformas, lleno de contenido
+                            nuevo y giros narrativos. Un villano misterioso siembra la corrupción en el claro de los
+                            sueños.
+                        </p>
+                        <div class="tarjeta-juego__precio">
+                            <span class="tarjeta-juego__valor">49.99 €</span>
+                        </div>
+                        <button class="tarjeta-juego__boton" title="Añadir al carrito">AÑADIR AL CARRITO</button>
+                    </div>
+                </div>
+                <div class="tarjeta-juego">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="images/juegos/racing-tarjeta-movil.webp"
+                            type="image/webp">
+                        <source srcset="images/juegos/racing-tarjeta.webp" type="image/webp">
+                        <img src="images/juegos/racing.jpg" loading="lazy" alt="iracing">
+                    </picture>
+                    <div class="tarjeta-juego__informacion">
+                        <span class="etiqueta-categoria etiqueta-categoria--deportes">DEPORTES</span>
+                        <h2 class="tarjeta-juego__titulo">iRacing</h2>
+                        <p class="tarjeta-juego__descripcion">
+                            iRacing es un simulador de automovilismo virtual en línea por suscripción, centrado en el
+                            realismo, las físicas detalladas y las carreras competitivas contra otras personas.
+                        </p>
+                        <div class="tarjeta-juego__precio">
+                            <span class="tarjeta-juego__valor">69.99 €</span>
+                        </div>
+                        <button class="tarjeta-juego__boton" title="Añadir al carrito">AÑADIR AL CARRITO</button>
+                    </div>
+                </div>
+                <div class="tarjeta-juego">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="images/juegos/legend-tarjeta-movil.webp"
+                            type="image/webp">
+                        <source srcset="images/juegos/legend-tarjeta.webp" type="image/webp">
+                        <img src="images/juegos/legend.jfif" loading="lazy" alt="ENDLESS Legend">
+                    </picture>
+                    <div class="tarjeta-juego__informacion">
+                        <span class="etiqueta-categoria etiqueta-categoria--estrategia">ESTRATEGIA</span>
+                        <h2 class="tarjeta-juego__titulo">ENDLESS Legend 2</h2>
+                        <p class="tarjeta-juego__descripcion">
+                            Lleva a tu gente a la victoria en un mundo cambiante en este juego estratégico con facciones
+                            asimétricas lideradas por grandes héroes. Erige tu imperio, ejerce influencia política y
+                            reúne ejércitos de guerreros para descubrir los oscuros secretos.
+                        </p>
+                        <div class="tarjeta-juego__precio">
+                            <span class="tarjeta-juego__descuento">-40%</span>
+                            <div>
+                                <del class="tarjeta-juego__precio-original">34.99 €</del>
+                                <span class=" tarjeta-juego__valor">20.99 €</span>
+                            </div>
+                        </div>
+                        <button class="tarjeta-juego__boton" title="Añadir al carrito">AÑADIR AL CARRITO</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- categorías -->
+        <div class="oferta-categorias">
+            <h2 class="oferta-categorias__titulo">CATEGORÍAS</h2>
+            <div class="oferta-categorias__lista">
+
+                <div class="oferta-categorias__tarjeta">
+                    <button class="lightbox__abrir" title="Ampliar imagen" type="button">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset="images/juegos/battle-tarjeta-movil.webp"
+                                type="image/webp">
+                            <source srcset="images/juegos/battle-tarjeta.webp" type="image/webp">
+                            <img loading="lazy" class="oferta__imagen" src="images/juegos/battle.jpg"
+                                alt="Battlefield 6">
+                        </picture>
+                    </button>
+                    <h3 class="oferta-categorias__nombre etiqueta-categoria etiqueta-categoria--accion">
+                        ACCIÓN</h3>
+                    <span class="oferta-categorias__cantidad">1200 Juegos</span>
+                </div>
+                <div class="oferta-categorias__tarjeta">
+                    <button class="lightbox__abrir" title="Ampliar imagen" type="button">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset="images/juegos/zoo-tarjeta-movil.webp"
+                                type="image/webp">
+                            <source srcset="images/juegos/zoo-tarjeta.webp" type="image/webp">
+                            <img loading="lazy" class="oferta__imagen" src="images/juegos/zoo.jpg" alt="Planet Zoo 2">
+                        </picture>
+                    </button>
+                    <h3 class="oferta-categorias__nombre etiqueta-categoria etiqueta-categoria--aventura">
+                        AVENTURA</h3>
+                    <span class="oferta-categorias__cantidad">1160 Juegos</span>
+                </div>
+                <div class="oferta-categorias__tarjeta">
+                    <button class="lightbox__abrir" title="Ampliar imagen" type="button">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset="images/juegos/nba-tarjeta-movil.webp"
+                                type="image/webp">
+                            <source srcset="images/juegos/nba-tarjeta.webp" type="image/webp">
+                            <img loading="lazy" class="oferta__imagen" src="images/juegos/nba.jpg" alt="NBA">
+                        </picture>
+                    </button>
+                    <h3 class="oferta-categorias__nombre etiqueta-categoria etiqueta-categoria--deportes">
+                        DEPORTES</h3>
+                    <span class="oferta-categorias__cantidad">340 Juegos</span>
+                </div>
+                <div class="oferta-categorias__tarjeta">
+                    <button class="lightbox__abrir" title="Ampliar imagen" type="button">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset="images/juegos/order-tarjeta-movil.webp"
+                                type="image/webp">
+                            <source srcset="images/juegos/order-tarjeta.webp" type="image/webp">
+                            <img loading="lazy" class="oferta__imagen" src="images/juegos/order.jpg"
+                                alt="Order of the Sinking Star">
+                        </picture>
+                    </button>
+                    <h3 class="oferta-categorias__nombre etiqueta-categoria etiqueta-categoria--estrategia">
+                        ESTRATEGIA
+                    </h3>
+                    <span class="oferta-categorias__cantidad">1240 Juegos</span>
+                </div>
+                <div class="oferta-categorias__tarjeta">
+                    <button class="lightbox__abrir" title="Ampliar imagen" type="button">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset="images/juegos/farming-tarjeta-movil.webp"
+                                type="image/webp">
+                            <source srcset="images/juegos/farming-tarjeta.webp" type="image/webp">
+                            <img loading="lazy" class="oferta__imagen" src="images/juegos/farming.jpg"
+                                alt="Farming Simulator 25">
+                        </picture>
+                    </button>
+                    <h3 class="oferta-categorias__nombre etiqueta-categoria etiqueta-categoria--simulacion">
+                        SIMULACIÓN
+                    </h3>
+                    <span class="oferta-categorias__cantidad">1400 Juegos</span>
+                </div>
+                <div class="oferta-categorias__tarjeta">
+                    <button class="lightbox__abrir" title="Ampliar imagen" type="button">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset="images/juegos/jason-tarjeta-movil.webp"
+                                type="image/webp">
+                            <source srcset="images/juegos/jason-tarjeta.webp" type="image/webp">
+                            <img loading="lazy" class="oferta__imagen" src="images/juegos/jason.jfif"
+                                alt="Dead by Daylight: Jason">
+                        </picture>
+                    </button>
+                    <h3 class="oferta-categorias__nombre etiqueta-categoria etiqueta-categoria--terror">
+                        TERROR</h3>
+                    <span class="oferta-categorias__cantidad">185 Juegos</span>
+                </div>
+            </div>
+        </div>
+        <div class="lightbox">
+            <button class="lightbox__cerrar" title="lightbox__cerrar imagen" type="button" aria-label="lightbox__cerrar
+                imagen">
+                X
+            </button>
+            <picture>
+                <source media="(max-width: 600px)" srcset="images/juegos/jason-lightbox-movil.webp" type="image/webp">
+                <img class="lightbox__imagen" src="images/juegos/jason.webp" alt="Efecto de imagen" loading="lazy">
+            </picture>
+        </div>
+    </main>
+    <footer class="pie-pagina">
+        <div class="pie-pagina__contenedor">
+            <!-- footer primera columna -->
+            <div class="pie-pagina__superior">
+                <div class="pie-pagina__marca">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="images/logo-blanco-optimizado-movil.webp"
+                            type="image/webp">
+                        <img src="images/logo-blanco-optimizado.webp" width="480" height="85" loading="lazy"
+                            alt="Logo de la página">
+                    </picture>
+                    <p class="pie-pagina__descripcion">
+                        Tu plataforma de distribución digital de videojuegos de última generación, DLCs y
+                        coleccionables.
+                        Descargas seguras, precios inmejorables y activación garantizada al instante.
+                    </p>
+                    <nav aria-label="Redes sociales">
+                        <ul class="redes-sociales">
+                            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                                    title="instagram" aria-label="Ir al instagram de  nexusstore"><svg
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"
+                                        focusable="false">
+                                        <g>
+                                            <path d="M12,2.162c3.204,0,3.584,0.012,4.849,0.07c1.308,0.06,2.655,0.358,3.608,1.311c0.962,0.962,1.251,2.296,1.311,3.608
+        c0.058,1.265,0.07,1.645,0.07,4.849c0,3.204-0.012,3.584-0.07,4.849c-0.059,1.301-0.364,2.661-1.311,3.608
+        c-0.962,0.962-2.295,1.251-3.608,1.311c-1.265,0.058-1.645,0.07-4.849,0.07s-3.584-0.012-4.849-0.07
+        c-1.291-0.059-2.669-0.371-3.608-1.311c-0.957-0.957-1.251-2.304-1.311-3.608c-0.058-1.265-0.07-1.645-0.07-4.849
+        c0-3.204,0.012-3.584,0.07-4.849c0.059-1.296,0.367-2.664,1.311-3.608c0.96-0.96,2.299-1.251,3.608-1.311
+        C8.416,2.174,8.796,2.162,12,2.162 M12,0C8.741,0,8.332,0.014,7.052,0.072C5.197,0.157,3.355,0.673,2.014,2.014
+        C0.668,3.36,0.157,5.198,0.072,7.052C0.014,8.332,0,8.741,0,12c0,3.259,0.014,3.668,0.072,4.948c0.085,1.853,0.603,3.7,1.942,5.038
+        c1.345,1.345,3.186,1.857,5.038,1.942C8.332,23.986,8.741,24,12,24c3.259,0,3.668-0.014,4.948-0.072
+        c1.854-0.085,3.698-0.602,5.038-1.942c1.347-1.347,1.857-3.184,1.942-5.038C23.986,15.668,24,15.259,24,12
+        c0-3.259-0.014-3.668-0.072-4.948c-0.085-1.855-0.602-3.698-1.942-5.038c-1.343-1.343-3.189-1.858-5.038-1.942
+        C15.668,0.014,15.259,0,12,0z" />
+                                            <path d="M12,5.838c-3.403,0-6.162,2.759-6.162,6.162c0,3.403,2.759,6.162,6.162,6.162s6.162-2.759,6.162-6.162
+        C18.162,8.597,15.403,5.838,12,5.838z M12,16c-2.209,0-4-1.791-4-4s1.791-4,4-4s4,1.791,4,4S14.209,16,12,16z" />
+                                            <circle cx="18.406" cy="5.594" r="1.44" />
+                                        </g>
+                                    </svg>
+                                </a></li>
+                            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"
+                                    title="tik-tok" aria-label="Ir al tik tok de  nexusstore"><svg
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"
+                                        focusable="false">
+                                        <path d="M22.465,9.866c-2.139,0-4.122-0.684-5.74-1.846v8.385c0,4.188-3.407,7.594-7.594,7.594c-1.618,0-3.119-0.51-4.352-1.376
+    c-1.958-1.375-3.242-3.649-3.242-6.218c0-4.188,3.407-7.595,7.595-7.595c0.348,0,0.688,0.029,1.023,0.074v0.977v3.235
+    c-0.324-0.101-0.666-0.16-1.023-0.16c-1.912,0-3.468,1.556-3.468,3.469c0,1.332,0.756,2.489,1.86,3.07
+    c0.481,0.253,1.028,0.398,1.609,0.398c1.868,0,3.392-1.486,3.462-3.338L12.598,0h4.126c0,0.358,0.035,0.707,0.097,1.047
+    c0.291,1.572,1.224,2.921,2.517,3.764c0.9,0.587,1.974,0.93,3.126,0.93V9.866z" />
+                                    </svg>
+                                </a></li>
+                            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                                    title="Youtube" aria-label="Ir al youtube de  nexusstore"><svg
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"
+                                        focusable="false">
+                                        <path d="M23.498,6.186c-0.276-1.039-1.089-1.858-2.122-2.136C19.505,3.546,12,3.546,12,3.546s-7.505,0-9.377,0.504
+    C1.591,4.328,0.778,5.146,0.502,6.186C0,8.07,0,12,0,12s0,3.93,0.502,5.814c0.276,1.039,1.089,1.858,2.122,2.136
+    C4.495,20.454,12,20.454,12,20.454s7.505,0,9.377-0.504c1.032-0.278,1.845-1.096,2.122-2.136C24,15.93,24,12,24,12
+    S24,8.07,23.498,6.186z M9.546,15.569V8.431L15.818,12L9.546,15.569z" />
+                                    </svg></a></li>
+                            <li><a href="https://web.telegram.org/a/" target="_blank" rel="noopener noreferrer"
+                                    title="Telegram" aria-label="Ir al Telegram de  nexusstore"><svg
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"
+                                        focusable="false">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12,0C5.373,0,0,5.373,0,12s5.373,12,12,12s12-5.373,12-12S18.627,0,12,0z
+    M17.562,8.161c-0.18,1.897-0.962,6.502-1.359,8.627c-0.168,0.9-0.5,1.201-0.82,1.23c-0.697,0.064-1.226-0.461-1.901-0.903
+    c-1.056-0.692-1.653-1.123-2.678-1.799c-1.185-0.781-0.417-1.21,0.258-1.911c0.177-0.184,3.247-2.977,3.307-3.23
+    c0.007-0.032,0.015-0.15-0.056-0.212s-0.174-0.041-0.248-0.024c-0.106,0.024-1.793,1.139-5.062,3.345
+    c-0.479,0.329-0.913,0.489-1.302,0.481c-0.428-0.009-1.252-0.242-1.865-0.442c-0.751-0.244-1.349-0.374-1.297-0.788
+    c0.027-0.216,0.324-0.437,0.892-0.663c3.498-1.524,5.831-2.529,6.998-3.015c3.333-1.386,4.025-1.627,4.477-1.635
+    C17.472,7.214,17.608,7.681,17.562,8.161z" />
+                                    </svg></a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <nav class="pie-pagina__columna">
+                    <h2 class="pie-pagina__titulo">EXPLORAR</h2>
+                    <ul class="pie-pagina__lista">
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Lanzamientos
+                                2027</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Top ventas globales</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Ofertas de
+                                temporada</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Tarjetas de
+                                regalo</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Juegos gratuitos</a>
+                        </li>
+                    </ul>
+                </nav>
+                <nav class="pie-pagina__columna">
+                    <h2 class="pie-pagina__titulo">AYUDA Y SOPORTE</h2>
+                    <ul class="pie-pagina__lista">
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Centro de ayuda
+                                24/7</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Política de
+                                reembolsos</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Estado de
+                                servicios</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Activación de
+                                claves</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Contacto</a>
+                        </li>
+                    </ul>
+                </nav>
+                <nav class="pie-pagina__columna">
+                    <h2 class="pie-pagina__titulo">LEGAL Y TÉRMINOS</h2>
+                    <ul class="pie-pagina__lista">
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Términos del
+                                servicio</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Política de
+                                privacidad</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Acuerdo de
+                                suscripción</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Preferencias de
+                                cookies</a>
+                        </li>
+                        <li class="pie-pagina__elemento">
+                            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"
+                                class="pie-pagina__enlace" title="Enlace footer">Cumplimiento</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="pie-pagina__linea"></div>
+            <div class="pie-pagina__inferior">
+                <p class="pie-pagina__derechos">
+                    🕹️ 2026 Nexusstore Entertainment S.L.
+                    Todos los derechos reservados.
+                    Marcas registradas pertenecen a sus respectivos
+                    editores y desarrolladores.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

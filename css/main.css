@@ -1,0 +1,2170 @@
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/InterVariable-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --color-body: #09132b;
+    --color-superficie: #060a16;
+    --color-busqueda: #111726;
+    --color-texto: white;
+    --color-verderesalto: #00f0ff;
+    --color-bordes: rgb(24, 23, 23);
+    --color-descuento: #1bc40c;
+    --color-fondotexto: black;
+    --color-accion: rgba(255, 0, 0, 0.404);
+    --color-aventura: rgba(128, 0, 128, 0.445);
+    --color-deportes: rgba(0, 128, 0, 0.534);
+    --color-estrategia: rgba(0, 0, 255, 0.473);
+    --color-simulacion: rgba(255, 153, 0, 0.473);
+    --color-terror: rgba(255, 0, 119, 0.473);
+    --color-boton: #072332;
+    --color-transparente: transparent;
+    --color-fondo-lightbox: rgba(0, 0, 0, .85);
+    --color-texto-secundario: #9ca3af;
+}
+
+/*Footer*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: "Inter", Verdana, Geneva, Tahoma, sans-serif;
+    background-color: var(--color-body);
+    color: var(--color-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.contenedor-principal,
+.pagina-categoria,
+.contenedor-detalle,
+.detalle-juego__resena,
+.contenedor-oferta,
+.pie-pagina__contenedor,
+.carrito {
+    width: min(90%, 87.5rem);
+    margin: 0 auto;
+}
+
+
+/*  Header*/
+
+.header-inicio {
+    width: 100%;
+    background-color: var(--color-superficie);
+    padding: 1.125rem .3125rem;
+    border: .0625rem solid var(--color-bordes);
+}
+
+.header-inicio__superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.25rem
+}
+
+/*Logo*/
+
+.header-inicio__izquierda {
+    display: flex;
+    align-items: flex-start;
+}
+
+.header-inicio__logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.header-inicio__logo img {
+    width: 13.75rem;
+    height: auto;
+    object-fit: contain;
+    margin: 0 1.875rem 0 0;
+}
+
+/*navegación*/
+.navegacion {
+    display: flex;
+    align-items: center;
+}
+
+.navegacion__lista {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+
+.navegacion__enlace {
+    color: var(--color-texto);
+    text-decoration: none;
+    display: block;
+    padding: .625rem .875rem;
+    border-radius: .125rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.indicador:hover,
+.indicador--activo,
+.navegacion__enlace--activo,
+.navegacion__enlace:hover {
+    color: var(--color-fondotexto);
+    background-color: var(--color-verderesalto);
+}
+
+/*perfil*/
+.usuario {
+    position: relative;
+}
+
+.usuario__boton {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    background: var(--color-transparente);
+    color: var(--color-texto);
+    font-size: .9375rem;
+    cursor: pointer;
+    border: none;
+}
+
+.usuario__boton img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/*menú desplegable*/
+.usuario__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 10rem;
+    margin: .625rem 0 0;
+    background: var(--color-body);
+    border-radius: .375rem;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.usuario__nombre {
+    padding: .75rem .9375rem;
+    color: var(--color-verderesalto);
+    font-weight: bold;
+}
+
+.usuario__menu a {
+    display: block;
+    padding: .75rem .9375rem;
+    color: var(--color-texto);
+    text-decoration: none;
+}
+
+.usuario__menu a:hover {
+    background-color: var(--color-busqueda);
+}
+
+.usuario__menu--activo {
+    display: block;
+}
+
+.header-inicio__inferior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: .9375rem 0 0
+}
+
+/*Buscador */
+.solo-lectores {
+    position: absolute;
+    width: .0625rem;
+    height: .0625rem;
+    padding: 0;
+    margin: -0.0625rem;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.buscador {
+    display: flex;
+    width: 31.25rem;
+    height: 2.375rem;
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+    overflow: hidden;
+}
+
+.buscador input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 .75rem;
+    background-color: var(--color-busqueda);
+    color: var(--color-texto);
+    border: none;
+    outline: none;
+    font-size: .875rem;
+}
+
+.buscador button {
+    width: 2.8125rem;
+    border: none;
+    background-color: var(--color-busqueda);
+    color: var(--color-texto);
+    font-size: 1.375rem;
+    cursor: pointer;
+}
+
+.buscador button:hover {
+    background-color: var(--color-fondotexto);
+}
+
+/*carrito*/
+.carrito-pago {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.carrito-pago__boton {
+    display: flex;
+    align-items: center;
+    padding: .5625rem .9375rem;
+    text-decoration: none;
+    border: .0625rem solid var(--color-boton);
+    border-radius: .3125rem;
+    color: var(--color-verderesalto);
+    font-size: .9375rem;
+    cursor: pointer;
+}
+
+.carrito-pago__boton:hover {
+    color: var(--color-fondotexto);
+    background-color: var(--color-verderesalto);
+    border: .0625rem solid var(--color-bordes);
+}
+
+.pie-pagina {
+    width: 100%;
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    color: var(--color-texto);
+    padding: 2.8125rem 1.875rem 1.5625rem;
+    flex-shrink: 0;
+    margin: auto 0 0
+}
+
+.pie-pagina__superior {
+    display: grid;
+    grid-template-columns: 1.8fr 0.85fr 0.85fr 0.85fr;
+    gap: 3.4375rem;
+    padding: 0 0 3.4375rem;
+}
+
+.pie-pagina__marca img {
+    display: block;
+    width: 12.5rem;
+    max-width: 100%;
+    height: auto;
+    max-height: 3.125rem;
+    object-position: left center;
+    margin: 0 0 1.125rem;
+}
+
+.redes-sociales svg {
+    display: block;
+    width: 1.5625rem;
+    height: 1.5625rem;
+    object-fit: contain;
+    padding: .3125rem;
+    background-color: var(--color-busqueda);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+    transition: transform 0.3s ease;
+    margin: .75rem 0 0;
+    fill: var(--color-texto);
+}
+
+.pie-pagina__descripcion {
+    max-width: 25rem;
+    font-size: .8125rem;
+    line-height: 1.7;
+}
+
+.redes-sociales {
+    display: flex;
+    align-items: center;
+    margin: .75rem 0 0;
+    gap: .75rem;
+    list-style: none;
+}
+
+.redes-sociales a:hover svg {
+    background-color: var(--color-verderesalto);
+    border: .0625rem solid var(--color-superficie);
+    transform: translateY(-0.1875rem);
+    fill: var(--color-fondotexto);
+}
+
+.pie-pagina__columna {
+    min-width: 0;
+}
+
+.pie-pagina__titulo {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--color-texto);
+    font-size: .75rem;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+    white-space: nowrap;
+}
+
+.pie-pagina__lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.pie-pagina__enlace {
+    color: var(--color-texto);
+    text-decoration: none;
+    font-size: .75rem;
+    transition: color 0.3s ease;
+}
+
+.pie-pagina__enlace:hover {
+    color: var(--color-verderesalto);
+}
+
+.pie-pagina__linea {
+    width: 100%;
+    height: .0625rem;
+    background-color: var(--color-bordes);
+}
+
+.pie-pagina__inferior {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.1875rem 0 0;
+    color: var(--color-bordes);
+}
+
+.pie-pagina__derechos {
+    font-size: .75rem;
+    line-height: 1.7;
+    color: var(--color-texto);
+    text-align: center;
+}
+
+/*Contenido principal*/
+.exhibicion-juego {
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    padding: 1.25rem;
+    margin: 1.875rem 0 0
+}
+
+.titulo-inicio {
+    margin: 0;
+    margin: 0 0 .9375rem;
+    font-size: 1.0625rem;
+    color: var(--color-texto);
+    text-align: center;
+}
+
+.titulo-ofertas {
+    margin: 1.25rem 0 0;
+}
+
+.exhibicion-juego__contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
+    gap: 1.25rem;
+    margin: 2.5rem 0 0;
+    padding: .625rem;
+    align-items: start;
+}
+
+/*columna izquierda*/
+.exhibicion-juego__principal {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    border-radius: .125rem;
+    border: none;
+    padding: 0;
+    background-color: var(--color-transparente);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.exhibicion-juego__principal picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.exhibicion-juego__principal img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/*imegen derecha*/
+.exhibicion-juego__galeria {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+}
+
+/*Título del juego*/
+.exhibicion-juego__titulo {
+    color: var(--color-texto);
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+/*imagenes mini*/
+.exhibicion-juego__miniaturas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.exhibicion-juego__miniaturas button {
+    border: none;
+    padding: 0;
+    min-width: 0;
+    background-color: var(--color-transparente);
+    border-radius: .125rem;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.exhibicion-juego__miniaturas picture {
+    display: block;
+    animation: deslizarMiniaturas .4s ease-in-out;
+}
+
+@keyframes deslizarMiniaturas {
+    from {
+        transform: translate(100%);
+        opacity: .4;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.exhibicion-juego__miniaturas img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.exhibicion-juego__miniaturas button:hover img {
+    transform: scale(1.04);
+}
+
+/*Compra*/
+.exhibicion-juego__compra {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .75rem;
+    align-items: center;
+}
+
+.exhibicion-juego__precio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .25rem;
+    grid-column: 2;
+}
+
+.oferta__precio-original,
+.exhibicion-juego__precio-original {
+    color: var(--color-texto-secundario);
+    font-size: .875rem;
+}
+
+.exhibicion-juego__precio-final {
+    color: var(--color-texto);
+    font-size: 1.5rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.oferta__juego .oferta__descuento,
+.tarjeta-juego__descuento,
+.juego-carrito__descuento,
+.exhibicion-juego__descuento {
+    background-color: var(--color-descuento);
+    color: var(--color-fondotexto);
+}
+
+.exhibicion-juego__descuento {
+    padding: .5rem .875rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: .125rem;
+}
+
+.exhibicion-juego__precio-original[hidden],
+.exhibicion-juego__descuento[hidden] {
+    display: block;
+    visibility: hidden;
+}
+
+.exhibicion-juego__boton {
+    grid-column: 1/-1;
+}
+
+.exhibicion-juego__controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 1.25rem 0 0
+}
+
+.control-juego {
+    background-color: var(--color-boton);
+    color: var(--color-verderesalto);
+    border: none;
+    border-radius: .125rem;
+    padding: .5rem .875rem;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.indicador {
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: .375rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-texto-secundario);
+    background-clip: content-box;
+    cursor: pointer;
+
+}
+
+.exhibicion-juego__principal:focus-visible,
+.exhibicion-juego__miniaturas button:focus-visible,
+.control-juego:focus-visible,
+.indicador:focus-visible {
+    outline: .125rem solid var(--color-verderesalto);
+    outline-offset: .1875rem;
+}
+
+/*fila juegos*/
+.juegos-destacados {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    width: 100%;
+    margin: 2.5rem auto;
+}
+
+.juego-carrito,
+.tarjeta-juego {
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+}
+
+.tarjeta-juego {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: transform .4s ease;
+}
+
+.tarjeta-juego:hover {
+    transform: scale(1.04);
+}
+
+.tarjeta-juego picture {
+    padding: .4375rem .4375rem 0;
+}
+
+.tarjeta-juego img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: block;
+    object-fit: cover;
+}
+
+.tarjeta-juego__informacion {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: .9375rem;
+    gap: .625rem;
+
+}
+
+.etiqueta-categoria {
+    color: var(--color-texto);
+    font-size: .625rem;
+    font-weight: bold;
+    padding: .25rem .5rem;
+    align-self: flex-start;
+    line-height: 1.6;
+    border-radius: .125rem;
+}
+
+.tarjeta-juego__titulo {
+    color: var(--color-texto);
+    font-size: 1.125rem;
+}
+
+.tarjeta-juego__descripcion {
+    color: var(--color-texto);
+    font-size: .8125rem;
+    line-height: 1.6;
+}
+
+.tarjeta-juego__precio {
+    display: flex;
+    align-items: center;
+    margin: auto 0 0;
+    gap: .75rem;
+    padding: .9375rem;
+    justify-content: flex-end;
+}
+
+.tarjeta-juego__precio-original {
+    color: var(--color-texto-secundario);
+    font-size: .875rem;
+    opacity: 0.75;
+}
+
+.tarjeta-juego__descuento {
+    background-color: var(--color-descuento);
+    color: var(--color-fondotexto);
+    font-size: .875rem;
+    font-weight: bold;
+    padding: .375rem .625rem;
+    border-radius: .125rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0 0;
+}
+
+.tarjeta-juego__valor {
+    color: var(--color-texto);
+    font-size: 1.1875rem;
+    font-weight: bold;
+}
+
+/*categorías index*/
+.oferta-categorias {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1.5625rem;
+    padding: .9375rem;
+    box-sizing: border-box;
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+}
+
+.oferta-categorias__titulo {
+    padding: 0 0 .9375rem;
+    border-bottom: .0625rem solid var(--color-bordes);
+    font-size: 1.0625rem;
+}
+
+.oferta-categorias__lista {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .75rem;
+    margin: .9375rem 0 0
+}
+
+.oferta-categorias__tarjeta {
+    padding: .5rem;
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+    background-color: var(--color-superficie);
+    text-align: center;
+    cursor: pointer;
+    transition: transform .4s ease;
+}
+
+.oferta-categorias__tarjeta:hover {
+    transform: translate(-0.3125rem);
+}
+
+.oferta-categorias__tarjeta img {
+    width: 100%;
+    height: 7.8125rem;
+    object-fit: cover;
+}
+
+.oferta-categorias__cantidad {
+    margin: 0;
+    color: var(--color-verderesalto);
+    font-size: .5625rem;
+}
+
+/*Lightbox*/
+.lightbox__abrir {
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: var(--color-transparente);
+    cursor: pointer;
+}
+
+.lightbox {
+    position: fixed;
+    background-color: var(--color-fondo-lightbox);
+    display: grid;
+    grid-template-columns: min(85%, 50rem);
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    inset: 0;
+    gap: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .5s, visibility .3s;
+}
+
+.lightbox.lightbox--activo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.lightbox .lightbox__cerrar:hover {
+    transform: scale(.95);
+}
+
+.lightbox .lightbox__cerrar:active {
+    transform: scale(1.1);
+}
+
+.lightbox picture {
+    width: 100%;
+    max-width: 50rem;
+    display: flex;
+    justify-content: center;
+}
+
+.lightbox .lightbox__imagen {
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: contain;
+    box-shadow: 0 0 3rem 0 var(--color-fondotexto);
+}
+
+.lightbox .lightbox__cerrar {
+    background: var(--color-transparente);
+    border: none;
+    color: var(--color-texto);
+    font-size: 2rem;
+    cursor: pointer;
+    justify-self: end;
+    transition: transform .2s ease;
+}
+
+/*Categoría*/
+.pagina-categoria .contenedor-busqueda {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.pagina-categoria .herramientas-tienda {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    width: 100%;
+    padding: .9375rem;
+    margin: 1.875rem 0 1.25rem;
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+}
+
+/*Estructura ordenar*/
+.exhibicion-juego__indicadores,
+.pagina-categoria .ordenar-tienda {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    color: var(--color-texto);
+}
+
+.pagina-categoria .ordenar-tienda__seleccion {
+    padding: .625rem;
+    background-color: var(--color-busqueda);
+    color: var(--color-texto);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+    cursor: pointer;
+}
+
+.pagina-categoria .ordenar-tienda__seleccion option {
+    background-color: var(--color-busqueda);
+}
+
+.herramientas-tienda .titulo-inicio {
+    margin: 0;
+}
+
+/*visualización*/
+.pagina-categoria .visualizacion-tienda {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.pagina-categoria .visualizacion-tienda__boton {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: var(--color-busqueda);
+    color: var(--color-texto);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+    cursor: pointer;
+}
+
+.pagina-categoria .visualizacion-tienda__boton:hover {
+    background-color: var(--color-verderesalto);
+    color: var(--color-fondotexto);
+}
+
+.pagina-categoria .visualizacion-tienda__boton--activo {
+    background-color: var(--color-verderesalto);
+    color: var(--color-fondotexto);
+}
+
+/*contenido categoría*/
+.pagina-categoria .catalogo {
+    display: grid;
+    grid-template-columns: 13.75rem minmax(0, 1fr);
+    gap: 1.25rem;
+    margin: 0 auto 1.5625rem;
+}
+
+/*filtro*/
+.pagina-categoria .filtros {
+    padding: 1.25rem;
+    background-color: var(--color-superficie);
+    border-radius: .125rem;
+    height: auto;
+}
+
+.pagina-categoria .filtros h2 {
+    margin: 0;
+}
+
+.pagina-categoria .filtros h3 {
+    margin: 1.5625rem 0 0;
+    color: var(--color-verderesalto);
+}
+
+.pagina-categoria .filtros label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .75rem 0;
+    cursor: pointer;
+}
+
+.filtros__botones {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    margin: 1.25rem 0 0
+}
+
+/* columna juegos*/
+.pagina-categoria .catalogo-juegos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5625rem;
+}
+
+/*filtro visualización*/
+.pagina-categoria .catalogo-juegos--vista-fila {
+    grid-template-columns: 1fr;
+    gap: .9375rem;
+}
+
+.catalogo-juegos--vista-fila .tarjeta-juego {
+    flex-direction: row;
+    align-items: center;
+}
+
+.catalogo-juegos--vista-fila .tarjeta-juego picture {
+    width: 25%;
+    flex-shrink: 0;
+}
+
+.catalogo-juegos--vista-fila .tarjeta-juego__informacion {
+    flex: 1;
+    min-width: 0;
+}
+
+.catalogo-juegos--vista-fila .tarjeta-juego__precio {
+    padding: .3125rem 0;
+}
+
+.catalogo-juegos--vista-fila .tarjeta-juego__boton {
+    width: auto;
+    align-self: flex-start;
+    padding: .75rem 1.25rem;
+}
+
+.catalogo-juegos .tarjeta-juego--oculta {
+    display: none;
+}
+
+.pagina-categoria .juegos {
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+    padding: .75rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.pagina-categoria .juegos img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: .125rem;
+}
+
+.pagina-categoria .juegos h3 {
+    margin: .75rem 0;
+    font-size: 1.0625rem;
+}
+
+/* botones */
+.pagina-categoria .juego-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin: auto 0 0
+}
+
+.pagina-categoria .juego-info span {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/*Reseña*/
+.contenedor-detalle {
+    margin: 1.875rem auto .625rem;
+    display: grid;
+    gap: 1.5625rem;
+    grid-template-columns: minmax(0, 70fr) minmax(0, 30fr);
+}
+
+.detalle-juego__multimedia {
+    flex-direction: column;
+    display: flex;
+    width: 100%;
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    padding: .625rem;
+    gap: .625rem;
+}
+
+/* video principal */
+.detalle-juego__video-principal {
+    width: 100%;
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    padding: .625rem;
+    gap: .625rem;
+    overflow: hidden;
+}
+
+.detalle-juego__video-principal video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: contain;
+}
+
+/*videos mini*/
+.detalle-juego__videos-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .625rem
+}
+
+.detalle-juego__video-mini iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 2px;
+}
+
+.detalle-juego__video-enlace {
+    display: block;
+    text-align: center;
+    font-size: 75rem;
+    color: var(--color-verderesalto);
+    text-decoration: none;
+    padding: 5rem;
+}
+
+.detalle-juego__video-mini video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: .125rem;
+}
+
+/*información*/
+.detalle-juego__informacion {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+}
+
+.detalle-juego__imagen {
+    text-align: center;
+    width: 100%;
+}
+
+.detalle-juego__imagen img {
+    width: 100%;
+    max-height: 15.625rem;
+    object-fit: contain;
+    border-radius: .125rem;
+}
+
+/*Descripción valoracion*/
+.detalle-juego__descripcion,
+.detalle-juego__ficha,
+.detalle-juego__valoracion {
+    padding: .625rem;
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+    background-color: var(--color-superficie);
+}
+
+/*títulos*/
+.detalle-juego__titulo {
+    margin: 0;
+}
+
+/* estrellas */
+.detalle-juego__estrellas {
+    color: var(--color-verderesalto);
+    font-size: 1.25rem;
+    letter-spacing: .1875rem;
+}
+
+.detalle-juego__nota {
+    font-weight: bold;
+}
+
+/*juegos*/
+.detalle-juego__resena {
+    display: grid;
+    grid-template-columns: minmax(0, 70fr) minmax(0, 30fr);
+    gap: 1.5625rem;
+    margin: 1.25rem auto;
+}
+
+/*columna de descripción*/
+.detalle-juego__resena-descripcion {
+    padding: .9375rem;
+    color: var(--color-verderesalto);
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+}
+
+.detalle-juego__resena-titulo {
+    font-size: 1.25rem;
+    margin: 0;
+    margin: 0 0 1.25rem;
+    color: var(--color-verderesalto);
+}
+
+.detalle-juego__resena-texto {
+    background-color: var(--color-superficie);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-texto);
+    text-align: justify;
+}
+
+/* columna requisitos */
+.detalle-juego__resena-requisitos {
+    padding: 1.5625rem;
+    background-color: var(--color-superficie);
+    border-radius: .125rem;
+    color: var(--color-verderesalto);
+}
+
+.detalle-juego__resena-requisito {
+    display: flex;
+    flex-direction: column;
+    gap: .3125rem;
+    padding: .75rem 0;
+    border-bottom: .0625rem solid var(--color-bordes);
+    color: var(--color-texto);
+}
+
+.detalle-juego__resena-requisito:last-child {
+    border-bottom: none;
+}
+
+.detalle-juego__resena-etiqueta {
+    font-weight: bold;
+    font-size: .875rem;
+    color: var(--color-texto);
+}
+
+.detalle-juego__resena-valor {
+    font-size: .875rem;
+    color: var(--color-texto);
+}
+
+/*Ofertas*/
+.contenedor-oferta {
+    display: flex;
+    flex-direction: column;
+    margin: 1.25rem auto;
+}
+
+.contenedor-oferta .juegos-destacados {
+    margin: 0;
+}
+
+/*primera fila */
+.etiqueta-categoria--accion {
+    background-color: var(--color-accion);
+}
+
+.etiqueta-categoria--aventura {
+    background-color: var(--color-aventura);
+}
+
+.etiqueta-categoria--deportes {
+    background-color: var(--color-deportes);
+}
+
+.etiqueta-categoria--estrategia {
+    background-color: var(--color-estrategia);
+}
+
+.etiqueta-categoria--simulacion {
+    background-color: var(--color-simulacion);
+}
+
+.etiqueta-categoria--terror {
+    background-color: var(--color-terror);
+}
+
+/*lista juegos*/
+.contenedor-oferta .oferta {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1.5625rem;
+    padding: 1.25rem;
+    box-sizing: border-box;
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+}
+
+.oferta__lista {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+}
+
+.oferta__lista--activa {
+    display: flex;
+}
+
+.oferta__pestana {
+    flex: 1;
+    padding: .75rem;
+    border: none;
+    border-radius: .125rem;
+    background-color: var(--color-boton);
+    color: var(--color-verderesalto);
+    font-size: .75rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.oferta__pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .625rem;
+    margin: 1.25rem 0;
+}
+
+.oferta__juego {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 2fr) repeat(2, minmax(0, 1.2fr));
+    align-items: center;
+    gap: .9375rem;
+    min-width: 0;
+    padding: .9375rem .625rem;
+    border-bottom: .0625rem solid var(--color-bordes);
+}
+
+.oferta__juego:hover {
+    background-color: var(--color-boton);
+}
+
+.oferta__juego .oferta__imagen {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: block;
+    object-fit: cover;
+    border-radius: .125rem;
+}
+
+.oferta__juego .oferta__informacion {
+    min-width: 0;
+}
+
+.oferta__juego .oferta__titulo {
+    margin: 0 0 .375rem;
+    color: var(--color-texto);
+    font-size: .8125rem;
+}
+
+.oferta__detalles {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: .625rem;
+}
+
+.oferta__valoracion {
+    color: var(--color-verderesalto);
+    font-weight: bold;
+}
+
+/*Descuento*/
+.oferta__juego .oferta__descuento {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.625rem;
+    padding: .3125rem;
+    border-radius: .125rem;
+    font-weight: bold;
+    font-size: .6875rem;
+    text-align: center;
+}
+
+.oferta__juego .oferta__precio {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    white-space: nowrap;
+
+}
+
+.oferta__juego .oferta__boton {
+    border: .0625rem solid var(--color-bordes);
+}
+
+.oferta__descripcion {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-rows: 0fr 0fr;
+    gap: 0;
+    padding: 0 1.25rem;
+    background-color: var(--color-superficie);
+    border-top: .0 solid var(--color-bordes);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows .4s ease,
+        opacity .4s ease,
+        padding .4s ease,
+        gap .4s ease,
+        border-top-width .4s ease,
+        visibility .4s ease;
+}
+
+.oferta__descripcion>* {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.oferta__juego--activo .oferta__descripcion {
+    grid-template-rows: 1fr 1fr;
+    gap: .75rem;
+    padding: 1.25rem;
+    border-top-width: .0625rem;
+    opacity: 1;
+    visibility: visible;
+}
+
+.oferta__encabezado {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+}
+
+.oferta__encabezado h3 {
+    font-size: 1.125rem;
+}
+
+.oferta__descripcion {
+    font-size: .8125rem;
+    line-height: 1.6;
+}
+
+/*juegos gratis*/
+
+.oferta-gratis {
+    width: 100%;
+    padding: .9375rem;
+    background-color: var(--color-superficie);
+}
+
+.oferta-gratis__titulo {
+    padding: 0 0 .9375rem;
+    border-bottom: .0625rem solid var(--color-bordes);
+    font-size: 1.0625rem;
+}
+
+.oferta-gratis__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .9375rem;
+    margin: .9375rem 0 0
+}
+
+.oferta-gratis__tarjeta {
+    overflow: hidden;
+    position: relative;
+    border-radius: .125rem;
+
+}
+
+.oferta-gratis__tarjeta img {
+    display: block;
+    width: 100%;
+    height: 11.25rem;
+    object-fit: cover;
+    object-position: center;
+}
+
+.oferta-gratis__tarjeta .oferta-gratis__boton {
+    padding: .75rem .5rem;
+    font-size: .9375rem;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.oferta-gratis__tarjeta:hover .oferta-gratis__boton,
+.oferta-gratis__tarjeta:focus-within .oferta-gratis__boton {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/*Registro*/
+.registro {
+    background: var(--color-body);
+    color: var(--color-texto);
+    padding: 1.25rem 1.25rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.registro__inicio {
+    text-align: center;
+    margin: 0 0 1.875rem;
+}
+
+.carrito__titulo,
+.registro__titulo {
+    font-size: 1.25rem;
+    margin: 0 0 .625rem;
+}
+
+/* formulario */
+.registro__contenedor {
+    max-width: 31.25rem;
+    margin: 0 auto;
+    padding: 1.875rem;
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+}
+
+.registro__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+}
+
+.registro__campo {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.registro__label {
+    font-size: .8125rem;
+    font-weight: bold;
+    color: var(--color-texto);
+}
+
+.registro__entrada {
+    padding: .75rem;
+    background-color: var(--color-busqueda);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+    color: var(--color-texto);
+    font-size: .8125rem;
+}
+
+.registro__fondo {
+    position: absolute;
+    top: -10%;
+    left: -2%;
+    width: 110%;
+    height: 120%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: .05;
+    pointer-events: none;
+    transition: transform .2s ease-out;
+}
+
+.registro__frente {
+    position: absolute;
+    width: 65%;
+    height: auto;
+    top: -8%;
+    left: 0.5%;
+    opacity: .10;
+    z-index: -1;
+    pointer-events: none;
+    transition: transform .3s ease-out;
+}
+
+/* enlace */
+.registro__enlace {
+    text-align: center;
+    font-size: .75rem;
+    color: var(--color-verderesalto);
+}
+
+.registro__enlace a {
+    color: var(--color-verderesalto);
+    text-decoration: none;
+}
+
+.oferta__juego--activo .oferta__boton-ficha,
+.oferta__pestana--activa,
+.oferta__pestana:hover,
+.registro__enlace a:hover {
+    background-color: var(--color-verderesalto);
+    color: var(--color-fondotexto);
+}
+
+/*Carrito*/
+.carrito {
+    background: var(--color-body);
+    color: var(--color-texto);
+    padding: 1.25rem;
+}
+
+.carrito__contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5625rem;
+    margin: .3125rem auto;
+    width: 80%;
+}
+
+.carrito__juegos {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    width: 70%;
+}
+
+.carrito__vacio {
+    padding: 1.875rem;
+    text-align: center;
+    color: var(--color-texto-secundario);
+    background-color: var(--color-superficie);
+    border-radius: .125rem;
+}
+
+/* juegos */
+.juego-carrito {
+    display: grid;
+    grid-template-columns: 9.375rem minmax(0, 1fr) 5.625rem;
+    gap: .9375rem;
+    align-items: center;
+    padding: .9375rem;
+}
+
+.juego-carrito__imagen-contenedor {
+    position: relative;
+    height: 5.9375rem;
+}
+
+.juego-carrito__imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: .125rem;
+}
+
+.juego-carrito__descuento {
+    position: relative;
+    text-align: left;
+    padding: .25rem .4375rem;
+    border-radius: .125rem;
+    font-size: .6875rem;
+    font-weight: bold;
+}
+
+.juego-carrito__titulo {
+    font-size: .9375rem;
+    margin: 0 0 .3125rem;
+    text-align: left;
+}
+
+.juego-carrito__descripcion {
+    color: var(--color-verderesalto);
+    font-size: .6875rem;
+    line-height: 1.5;
+    margin: 0 0 .3125rem;
+}
+
+.juego-carrito__precio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .3125rem;
+    font-size: 1.125rem;
+}
+
+.juego-carrito__eliminar {
+    background-color: var(--color-transparente);
+    color: var(--color-texto-secundario);
+    border: none;
+    font-size: .6875rem;
+    cursor: pointer;
+}
+
+.juego-carrito__eliminar:hover {
+    color: var(--color-texto);
+    text-decoration: underline;
+}
+
+/*Resumen pedido*/
+.resumen {
+    background-color: var(--color-superficie);
+    border: .0625rem solid var(--color-bordes);
+    border-radius: .125rem;
+    padding: 1.125rem;
+    width: 70%;
+}
+
+.resumen__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.resumen__titulo {
+    font-size: .9375rem;
+    margin: 0;
+}
+
+.resumen__linea {
+    display: flex;
+    justify-content: space-between;
+    gap: .625rem;
+    margin: .4375rem 0;
+    font-size: .6875rem;
+    color: var(--color-texto);
+}
+
+.resumen__linea-descuento strong {
+    color: var(--color-verderesalto);
+}
+
+.resumen__pagar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* total */
+.resumen__totalpedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .625rem;
+}
+
+.resumen__total {
+    color: var(--color-verderesalto);
+    font-size: .625rem;
+    font-weight: bold;
+}
+
+.resumen__total-precio {
+
+    font-size: 1.5625rem;
+    color: var(--color-texto);
+}
+
+/* métodos de pago */
+.resumen__metodos {
+    display: flex;
+    padding: .75rem .3125rem;
+    width: 100%;
+}
+
+.resumen__metodos-lista {
+    display: flex;
+    flex-direction: row;
+    gap: .5rem;
+    width: 100%;
+    list-style: none;
+}
+
+.resumen__metodo {
+    flex: 1;
+    margin: .125rem;
+}
+
+.oferta-gratis__boton,
+.filtros__aplicar,
+.filtros__borrar,
+.exhibicion-juego__boton,
+.tarjeta-juego__boton,
+.pagina-categoria .juego-info button,
+.oferta__boton,
+.registro__boton,
+.resumen__pagar,
+.resumen__metodo button {
+    width: 100%;
+    padding: .9375rem .5rem;
+    border: none;
+    border-radius: .125rem;
+    background-color: var(--color-boton);
+    color: var(--color-verderesalto);
+    font-size: .75rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.oferta-gratis__boton:hover,
+.filtros__aplicar:hover,
+.filtros__borrar:hover,
+.control-juego:hover,
+.exhibicion-juego__boton:hover,
+.tarjeta-juego__boton:hover,
+.pagina-categoria .juego-info button:hover,
+.oferta__juego .oferta__boton:hover,
+.registro__boton:hover,
+.resumen__pagar:hover,
+.resumen__metodo button:hover {
+    background-color: var(--color-verderesalto);
+    color: var(--color-fondotexto);
+}
+
+.resumen__metodo span {
+    font-size: .9375rem;
+}
+
+.usuario__boton:hover {
+    color: var(--color-verderesalto);
+}
+
+.exhibicion-juego__principal:hover,
+.lightbox__abrir:hover {
+    outline: .125rem solid var(--color-verderesalto);
+    outline-offset: -.125rem;
+}
+
+input:not(:disabled):hover,
+select:not(:disabled):hover {
+    border-color: var(--color-verderesalto);
+}
+
+button:not(:disabled):active {
+    transform: scale(.98);
+}
+
+a:active {
+    opacity: .8;
+}
+
+input:not(:disabled):active,
+select:not(:disabled):active {
+    border-color: var(--color-verderesalto);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-verderesalto);
+    outline-offset: 3px;
+}
+
+button,
+a,
+.navegacion__enlace,
+.carrito-pago__boton,
+.pie-pagina__enlace,
+.header-inicio__logo,
+.lightbox .lightbox__cerrar,
+.oferta-gratis__tarjeta .oferta-gratis__boton {
+
+    transition: background-color .4s ease,
+        color .4s ease, border-color .4s ease,
+        opacity .4s ease, outline-color .4s ease,
+        transform .25s ease;
+}
+
+/* Pantalla grande */
+@media screen and (max-width: 1024px) {
+
+    .header-inicio__superior,
+    .header-inicio__inferior {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .buscador {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .carrito-pago__boton {
+        font-size: .6875rem;
+        padding: .5rem;
+        white-space: nowrap;
+        transition: background-color .3s, color .3s ease, border-color .3s ease;
+    }
+
+    .pie-pagina__superior {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+
+    .carrito__contenido,
+    .carrito__juegos,
+    .resumen {
+        width: 100%;
+    }
+
+    .juegos-destacados {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pagina-categoria .catalogo-juegos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contenedor-detalle,
+    .detalle-juego__resena {
+        grid-template-columns: 1fr;
+    }
+
+    .oferta__juego {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .oferta__juego .oferta__precio {
+        grid-column: 1 / -1;
+        flex-wrap: wrap;
+    }
+
+    .contenedor-principal,
+    .pagina-categoria,
+    .contenedor-detalle,
+    .contenedor-oferta,
+    .carrito {
+        width: 90%;
+    }
+
+    .oferta-categorias__lista {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/*tablets*/
+@media (max-width: 920px) {
+    .header-inicio__superior {
+        position: relative;
+        flex-direction: column;
+        gap: .625rem;
+    }
+
+    .usuario {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+}
+
+/* móvil */
+@media screen and (max-width: 600px) {
+    .header-inicio {
+        padding: 10px 5px;
+    }
+
+    .header-inicio__superior {
+        position: relative;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .header-inicio__logo img {
+        width: 150px;
+        margin: 0;
+    }
+
+    .header-inicio__logo {
+        transition: opacity .3s ease;
+    }
+
+    .header-inicio__logo:hover {
+        opacity: .8;
+    }
+
+    .usuario {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .usuario__boton img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .usuario__boton span {
+        display: none;
+    }
+
+    .header-inicio__inferior {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 0 0
+    }
+
+    .buscador {
+        width: 100%;
+    }
+
+    .pie-pagina__superior {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .pagina-categoria .catalogo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .juego-carrito {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .75rem;
+        text-align: center;
+    }
+
+    .juego-carrito__imagen-contenedor {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .juego-carrito__titulo {
+        text-align: center;
+    }
+
+    .juego-carrito__precio {
+        align-items: center;
+    }
+
+    .carrito__contenido,
+    .carrito__juegos,
+    .resumen {
+        width: 100%;
+    }
+
+    .juegos-destacados,
+    .pagina-categoria .catalogo-juegos {
+        grid-template-columns: 1fr;
+    }
+
+    .oferta__juego {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .oferta__juego .oferta__boton {
+        white-space: normal;
+    }
+
+    .contenedor-principal,
+    .pagina-categoria,
+    .contenedor-detalle,
+    .contenedor-oferta,
+    .carrito {
+        width: 95%;
+    }
+
+    .resumen__metodos-lista {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navegacion {
+        width: 100%;
+    }
+
+    .navegacion__lista {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 2px;
+    }
+
+    .navegacion__enlace {
+        font-size: 10px;
+        padding: 8px 5px;
+    }
+
+    h1 {
+        font-size: 25.6px;
+    }
+
+    h2 {
+        font-size: 20.8px;
+    }
+
+    .oferta-categorias__lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .oferta-gratis__lista {
+        grid-template-columns: 1fr;
+    }
+
+    .exhibicion-juego__contenido {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        margin: 16px 0 0;
+        padding: 0;
+    }
+
+    .exhibicion-juego__miniaturas {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pagina-categoria .herramientas-tienda {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .pagina-categoria .ordenar-tienda {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+}
+
+@media (hover:none) {
+    .oferta-gratis__tarjeta .oferta-gratis__boton {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Base styles */
+.header-inicio__menu-boton {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    width: 2.75rem;
+    height: 2.75rem;
+    justify-content: center;
+    align-items: center;
+    border-radius: .25rem;
+    transition: background-color .3s ease, transform .2s ease;
+}
+
+.header-inicio__menu-boton:hover {
+    background-color: var(--color-boton);
+}
+
+.header-inicio__menu-boton:active {
+    transform: scale(.95);
+}
+
+.header-inicio__menu-boton span,
+.header-inicio__menu-boton span::before,
+.header-inicio__menu-boton span::after {
+    display: block;
+    width: 1.5625rem;
+    height: .1875rem;
+    background-color: var(--color-verderesalto);
+    position: relative;
+}
+
+.header-inicio__menu-boton span::before,
+.header-inicio__menu-boton span::after {
+    content: "";
+    position: absolute;
+}
+
+.header-inicio__menu-boton span::before {
+    top: -0.5rem;
+}
+
+.header-inicio__menu-boton span::after {
+    top: .5rem;
+}
+
+.navegacion--desplegable {
+    display: flex;
+    gap: .9375rem;
+}
+
+/* Toggle effect */
+#menu-toggle {
+    display: none;
+}
+
+/* Responsive rules */
+@media (max-width: 920px) {
+    .header-inicio__menu-boton {
+
+        display: flex;
+
+    }
+
+    .navegacion--desplegable {
+        display: none;
+        width: 100%;
+        flex-basis: 100%;
+        flex-direction: column;
+        background-color: var(--color-superficie);
+        padding: .625rem;
+    }
+
+    #menu-toggle {
+        display: block;
+        position: absolute;
+        width: .0625rem;
+        height: .0625rem;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    #menu-toggle:focus-visible+.header-inicio__menu-boton {
+        outline: .125rem solid var(--color-verderesalto);
+        outline-offset: .1875rem;
+    }
+
+    #menu-toggle:checked~.navegacion--desplegable {
+        display: flex;
+    }
+
+    .header-inicio__izquierda {
+        width: 100%;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .75rem;
+    }
+
+    .navegacion--desplegable .navegacion__lista {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: .5rem;
+    }
+
+    .navegacion--desplegable .navegacion__enlace {
+        width: 100%;
+        text-align: center;
+        font-size: .875rem;
+        padding: .75rem;
+    }
+
+}
