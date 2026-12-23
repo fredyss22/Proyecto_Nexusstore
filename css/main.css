@@ -1059,10 +1059,14 @@ main {
 .detalle-juego__video-enlace {
     display: block;
     text-align: center;
-    font-size: 75rem;
+    font-size: .75rem;
     color: var(--color-verderesalto);
     text-decoration: none;
-    padding: 5rem;
+    padding: .5rem;
+}
+
+.detalle-juego__video-enlace:hover {
+    text-decoration: underline;
 }
 
 .detalle-juego__video-mini video {
@@ -1795,6 +1799,10 @@ a,
         transform .25s ease;
 }
 
+.header-inicio__logo:hover {
+    opacity: .8;
+}
+
 /* Pantalla grande */
 @media screen and (max-width: 1024px) {
 
@@ -1898,10 +1906,6 @@ a,
 
     .header-inicio__logo {
         transition: opacity .3s ease;
-    }
-
-    .header-inicio__logo:hover {
-        opacity: .8;
     }
 
     .usuario {

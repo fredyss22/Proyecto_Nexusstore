@@ -7,11 +7,12 @@
     <meta name="description" content="Página inicial de Nexusstore">
     <meta property="og:title" content="Nexusstore - Tienda de juegos">
     <meta property="og:description" content="Encuentra tus juegos novedades y ofertas">
-    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fredyss22.github.io/Proyecto_Nexusstore/">
+    <meta property=" og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Nexusstore">
     <link rel="icon" type="image/svg+xml" href="images/gamepad.svg">
-    <meta property="og:image" content="images/logo.png">
+    <meta property="og:image" content="https://fredyss22.github.io/Proyecto_Nexusstore/images/logo.png">
     <link rel="stylesheet" href="css/main.css">
     <script src='js/main.js' defer></script>
     <title>Nexusstore | Tienda de juegos</title>
@@ -81,7 +82,7 @@
     </header>
     <!-- inicio main -->
     <main class="contenedor-principal">
-        <div class="exhibicion-juego">
+        <section class="exhibicion-juego">
             <h1 class="titulo-inicio">JUEGOS RECOMENDADOS</h1>
             <div class="exhibicion-juego__contenido">
                 <button class="exhibicion-juego__principal" title="Ver siguiente imagen" type="button"
@@ -129,7 +130,7 @@
             </div>
             <!-- fila de juegos -->
             <div class="juegos-destacados">
-                <div class="tarjeta-juego">
+                <article class="tarjeta-juego">
                     <picture>
                         <source media="(max-width: 600px)" srcset="images/juegos/warframe-tarjeta-movil.webp"
                             type="image/webp">
@@ -149,8 +150,8 @@
                         </div>
                         <button class="tarjeta-juego__boton" title="Añadir al carrito">AÑADIR AL CARRITO</button>
                     </div>
-                </div>
-                <div class="tarjeta-juego">
+                </article>
+                <article class="tarjeta-juego">
                     <picture>
                         <source media="(max-width: 600px)" srcset="images/juegos/rayman-tarjeta-movil.webp"
                             type="image/webp">
@@ -170,8 +171,8 @@
                         </div>
                         <button class="tarjeta-juego__boton" title="Añadir al carrito">AÑADIR AL CARRITO</button>
                     </div>
-                </div>
-                <div class="tarjeta-juego">
+                </article>
+                <article class="tarjeta-juego">
                     <picture>
                         <source media="(max-width: 600px)" srcset="images/juegos/racing-tarjeta-movil.webp"
                             type="image/webp">
@@ -190,8 +191,8 @@
                         </div>
                         <button class="tarjeta-juego__boton" title="Añadir al carrito">AÑADIR AL CARRITO</button>
                     </div>
-                </div>
-                <div class="tarjeta-juego">
+                </article>
+                <article class="tarjeta-juego">
                     <picture>
                         <source media="(max-width: 600px)" srcset="images/juegos/legend-tarjeta-movil.webp"
                             type="image/webp">
@@ -215,11 +216,11 @@
                         </div>
                         <button class="tarjeta-juego__boton" title="Añadir al carrito">AÑADIR AL CARRITO</button>
                     </div>
-                </div>
+                </article>
             </div>
-        </div>
+        </section>
         <!-- categorías -->
-        <div class="oferta-categorias">
+        <section class="oferta-categorias">
             <h2 class="oferta-categorias__titulo">CATEGORÍAS</h2>
             <div class="oferta-categorias__lista">
 
@@ -308,7 +309,7 @@
                     <span class="oferta-categorias__cantidad">185 Juegos</span>
                 </div>
             </div>
-        </div>
+        </section>
         <div class="lightbox">
             <button class="lightbox__cerrar" title="lightbox__cerrar imagen" type="button" aria-label="lightbox__cerrar
                 imagen">
@@ -316,7 +317,8 @@
             </button>
             <picture>
                 <source media="(max-width: 600px)" srcset="images/juegos/jason-lightbox-movil.webp" type="image/webp">
-                <img class="lightbox__imagen" src="images/juegos/jason.webp" alt="Efecto de imagen" loading="lazy">
+                <img class="lightbox__imagen" src="images/juegos/jason.webp" alt="Efecto de imagen" width="596"
+                    height="335" loading="lazy"> src="images/juegos/jason.webp" alt="Efecto de imagen" loading="lazy">
             </picture>
         </div>
     </main>
