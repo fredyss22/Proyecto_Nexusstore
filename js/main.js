@@ -282,13 +282,17 @@ if (lightbox) {
         lightbox.classList.remove('lightbox--activo');
     };
 
-    const abrirLig = (indice) => {
-        lightbox.classList.add('lightbox--activo');
+    const abrirLig = async (indice) => {
         const rutaOriginal = imagenLig[indice].currentSrc.replace(/-tarjeta(-movil)?\.webp$/, ".webp");
 
         lightbox.querySelector('source').srcset = rutaOriginal.replace(".webp", "-lightbox-movil.webp");
+        imagenGrande.loading = "eager";
         imagenGrande.src = rutaOriginal;
         imagenGrande.alt = imagenLig[indice].alt;
+
+        await imagenGrande.decode();
+
+        lightbox.classList.add('lightbox--activo');
     };
 
     imagenLig.forEach((imagen, indice) => {
@@ -296,6 +300,7 @@ if (lightbox) {
             abrirLig(indice);
         });
     });
+
     botonCerrarLig.addEventListener('click', cerrarLig);
 }
 //fin index
