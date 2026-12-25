@@ -27,7 +27,6 @@
     --color-texto-secundario: #9ca3af;
 }
 
-/*Footer*/
 * {
     margin: 0;
     padding: 0;
@@ -286,7 +285,9 @@ main {
     display: grid;
     grid-template-columns: 1.8fr 0.85fr 0.85fr 0.85fr;
     gap: 3.4375rem;
-    padding: 0 0 3.4375rem;
+    /* padding: 0 0 3.4375rem; */
+    padding: 0 0 1rem;
+
 }
 
 .pie-pagina__marca img {
