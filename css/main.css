@@ -1,3 +1,4 @@
+/*Fuente*/
 @font-face {
     font-family: "Inter";
     src: url("../fonts/InterVariable-latin.woff2") format("woff2");
@@ -6,6 +7,7 @@
     font-display: swap;
 }
 
+/*Custom Properties*/
 :root {
     --color-body: #09132b;
     --color-superficie: #060a16;
@@ -37,6 +39,22 @@ html {
     height: 100%;
 }
 
+/*  Header*/
+.header-inicio {
+    width: 100%;
+    background-color: var(--color-superficie);
+    padding: 1.125rem .3125rem;
+    border: .0625rem solid var(--color-bordes);
+}
+
+.header-inicio__superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.25rem
+}
+
+/*Body general*/
 body {
     font-family: "Inter", Verdana, Geneva, Tahoma, sans-serif;
     background-color: var(--color-body);
@@ -69,22 +87,6 @@ main {
     margin: 0 auto;
 }
 
-
-/*  Header*/
-
-.header-inicio {
-    width: 100%;
-    background-color: var(--color-superficie);
-    padding: 1.125rem .3125rem;
-    border: .0625rem solid var(--color-bordes);
-}
-
-.header-inicio__superior {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.25rem
-}
 
 /*Logo*/
 
@@ -271,6 +273,7 @@ main {
     border: .0625rem solid var(--color-bordes);
 }
 
+/*Footer*/
 .pie-pagina {
     width: 100%;
     background-color: var(--color-superficie);
@@ -285,7 +288,6 @@ main {
     display: grid;
     grid-template-columns: 1.8fr 0.85fr 0.85fr 0.85fr;
     gap: 3.4375rem;
-    /* padding: 0 0 3.4375rem; */
     padding: 0 0 1rem;
 
 }
@@ -389,7 +391,7 @@ main {
     text-align: center;
 }
 
-/*Contenido principal*/
+/*Index*/
 .exhibicion-juego {
     background-color: var(--color-superficie);
     border: .0625rem solid var(--color-bordes);
@@ -1342,7 +1344,6 @@ main {
     align-items: center;
     gap: .75rem;
     white-space: nowrap;
-
 }
 
 .oferta__juego .oferta__boton {
@@ -1398,7 +1399,6 @@ main {
 }
 
 /*juegos gratis*/
-
 .oferta-gratis {
     width: 100%;
     padding: .9375rem;
